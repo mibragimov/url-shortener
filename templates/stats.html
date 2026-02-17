@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stats - URL Shortener</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-900 text-slate-100 min-h-screen">
+    <div class="max-w-2xl mx-auto p-6">
+        <header class="mb-8">
+            <a href="/" class="text-cyan-400 hover:underline">&larr; Back</a>
+        </header>
+
+        <div class="bg-slate-800 rounded-xl border border-slate-700 p-6">
+            <h1 class="text-2xl font-bold mb-6">Link Statistics</h1>
+            
+            <div class="grid grid-cols-2 gap-4 mb-6">
+                <div class="bg-slate-900 rounded-lg p-4">
+                    <p class="text-slate-400 text-sm">Clicks</p>
+                    <p class="text-3xl font-bold text-cyan-400">{{ url.clicks }}</p>
+                </div>
+                <div class="bg-slate-900 rounded-lg p-4">
+                    <p class="text-slate-400 text-sm">Created</p>
+                    <p class="text-xl">{{ url.created_at }}</p>
+                </div>
+            </div>
+
+            <div class="mb-4">
+                <p class="text-slate-400 text-sm mb-1">Short URL</p>
+                <a href="{{ url.short_code }}" target="_blank" class="text-cyan-400 hover:underline text-lg">
+                    {{ request.host_url }}{{ url.short_code }}
+                </a>
+            </div>
+
+            <div>
+                <p class="text-slate-400 text-sm mb-1">Original URL</p>
+                <a href="{{ url.original_url }}" target="_blank" class="text-slate-300 hover:underline break-all">
+                    {{ url.original_url }}
+                </a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
